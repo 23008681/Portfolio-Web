@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epharium Maanda portfolio </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Global Styles */
+        :root {
+            --dark-gray: #0764b0;
+            --medium-gray: #000000;
+            --light-gray: #bfbdbd;
+            --accent-gray: #360198;
+            --soft-white: #00d5ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color:cornflowerblue;
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+        
+        /* Layout and Container */
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 60px 0;
+            scroll-margin-top: 80px;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--dark-gray);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-gray);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--dark-gray);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            color: var(--soft-white);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--soft-white);
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--light-gray);
+            font-size: 1.5rem;
+        }
+        
+        /* Hero Section */
+        #home {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background-color: var(--light-gray);
+            position: relative;
+        }
+        
+        .hero-content {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .hero-image img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--soft-white);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--dark-gray);
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--medium-gray);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--medium-gray);
+            color: var(--soft-white);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--dark-gray);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* About Section */
+        #about {
+            background-color: var(--soft-white);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .about-card {
+            background-color: var(--light-gray);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .about-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+        }
+        
+        .about-card p, .about-card ul {
+            color: var(--medium-gray);
+        }
+        
+        .about-card ul {
+            list-style-position: inside;
+            margin-top: 10px;
+        }
+        
+        .about-card li {
+            margin-bottom: 5px;
+        }
+        
+        .skill-bar {
+            margin-top: 10px;
+        }
+        
+        .skill-name {
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .skill-progress {
+            height: 10px;
+            background-color: var(--soft-white);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .skill-progress-bar {
+            height: 100%;
+            background-color: var(--accent-gray);
+        }
+        
+        /* Projects Section */
+        #projects {
+            background-color: var(--light-gray);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background-color: var(--soft-white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .project-image {
+            height: 200px;
+            background-color: var(--accent-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--soft-white);
+            font-size: 3rem;
+        }
+        
+        .project-info {
+            padding: 25px;
+        }
+        
+        .project-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark-gray);
+        }
+        
+        .project-info p {
+            color: var(--medium-gray);
+            margin-bottom: 15px;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .project-tag {
+            background-color:whitesmoke;
+            color: var(--accent-gray);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        /* Contact Section */
+        #contact {
+            background-color: var(--soft blue);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .contact-method:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--soft-white);
+            font-size: 1.2rem;
+        }
+        
+        .contact-method h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .contact-method p, .contact-method a {
+            color: var(--medium-gray);
+            text-decoration: none;
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .form-group label {
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+        
+        .form-group input, .form-group textarea {
+            padding: 12px;
+            border: 1px solid var(--accent-gray);
+            border-radius: 5px;
+            font-size: 1rem;
+            background-color: var(--soft-white);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-button {
+            background-color: var(--medium-gray);
+            color: var(--soft-white);
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .submit-button:hover {
+            background-color: var(--dark-gray);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--light-gray);
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .social-link {
+            color: var(--light-gray);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-link:hover {
+            color: var(--soft-white);
+        }
+        
+        .footer-text {
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate {
+            opacity: 0;
+            animation: fadeIn 0.8s forwards;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                background-color: var(--dark-gray);
+                text-align: center;
+                transform: translateY(-150%);
+                transition: transform 0.3s ease-in-out;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+            }
+            
+            .nav-links li {
+                margin: 0;
+                padding: 15px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+               .hero-text h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                width: 90%;
+                padding: 0 10px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-image img {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">Portfolio</div>
+            <button class="hamburger" aria-label="Toggle menu">☰</button>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Home Section -->
+    <section id="home">
+        <div class="container hero-content">
+            <div class="hero-text animate">
+                <h1>Hi, I'm Maanda Ephraim</h1>
+                <h2>__INFOMATION MANAGER IN MAKING__</h2>
+                <p>I’m a 20-year-old go-getter with big dreams and even bigger drive.I’ve always believed that limitations are just challenges waiting to be broken and by 20,I’ve already made some serious moves.
+                    I’m the Head of Math & Digital Literacy and a Tech Specialist in the SFFP program at Univen.I also run my own business,EPH’z Sweetings(yes,I’ve got a sweet tooth and a business brain!),I founded Byte-Benders,where we teach the next gen about tech and basic coding
+                    Oh,and I’m also an Executive Director at Vhapile (Pty) Ltd.I’m all about mixing hustle with heart.I work hard,think smart,and bring good vibes wherever I go.I’m bubbly, love learning new things, and always down for deep convos and fresh ideas.
+                    Let’s connect,collaborate & Recreate .</p>
+                <a href="#projects" class="cta-button">View My Work</a>
+            </div>
+            <div class="hero-image animate">
+            
+                <img src="/Pictures/IMG_5395.JPG">
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-card animate">
+                    <h3>Academic Background</h3>
+                    <p>I am currently pursuing a Bachelor of Science (BSc) in Computer Science and Mathematics at University Of Venda.
+                         This dual degree program has provided me with a solid foundation in both computational theory and mathematical principles, with courses covering subjects such as software development, algorithms, data structures, linear algebra, calculus, discrete mathematics, and statistics.
+                          
+                         In 2022, I completed a NQF 5 certification in Data Science through a short course in Digital Literacy at the University of Venda (Univen)
+                          , where I gained proficiency in data analysis, visualization, and basic machine learning techniques using tools like Python and Excel.
+                           
+                          My secondary school education was at Marude Secondary School, where I majored in Mathematics, Accounting, and Physical Sciences, further strengthened my quantitative and analytical abilities.
+                            Additionally, I completed my early high school years at Dzata Secondary School, where I developed foundational academic skills that laid the groundwork for my current studies.
+                             My educational journey began at Fondwe Primary School, where I excelled in the development of basic literacy and numeracy skills, sparking my passion for mathematics and problem-solving.</p>
+                </div>
+                <div class="about-card animate">
+                    <h3>Skills & Tools</h3>
+                    <div class="skill-bar">
+                        <div class="skill-name">Management Skills</div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-name">Technical skills</div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-name">JAVA</div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-name">C++</div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-name">HTML & CSS</div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-name">Data Analysis</div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-name">Team Work/Problem Solving&Communication</div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" style="width: 97%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-name">Data Base Managing</div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" style="width: 62%"></div>
+                        </div>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card animate">
+                    <div class="project-image">Tic Tac Game</div>
+                    <div class="project-info">
+                        <h3>Project Discription</h3>
+                        <p>For this project, 
+                            I built a Tic Tac Toe game using programming language Known as Java, where two players take turns marking a 3x3 grid, aiming to get three in a row. 
+                            The focus was on creating core game functions like handling player input, displaying the board, and checking for a winner. I applied key programming concepts like logic to validate moves and determine winners,
+                             object-oriented programming (OOP) to manage the game’s state, and functions to keep the code organized. I also made sure to incorporate error handling to prevent invalid moves.
+                              This project helped me improve my skills in , problem-solving, and using algorithms to manage the game's flow.
+                              you can access the project here . https://github.com/23008681/https-github.com-23008681-23008681-mvula.univen.ac.za/blob/main/TicTacGame.java
+
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag"> logic implementation</span>
+                            <span class="project-tag">object-oriented programming (OOP)</span>
+                            <span class="project-tag">functions</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card animate">
+                    <div class="project-image">Budget Plan System</div>
+                    <div class="project-info">
+                        <h3>Project Discription</h3>
+                        <p>The Budget Plan System is a smart tool that helps people figure out if they can afford big purchases like a house or a car.
+                             It looks at your salary, subtracts your regular living expenses, and then calculates how much money you have left for things like mortgage or car payments.
+                              Based on this, the system tells you whether you're in a good position to buy a house or a car and gives personalized advice to help you plan your finances better.
+                            You can Acess this project on my GitHub Account under this repo link : https://github.com/23008681/https-github.com-23008681-23008681-mvula.univen.ac.za</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Budgeting Tool</span>
+                            <span class="project-tag">Object Orientated</span>
+                            <span class="project-tag">Financial Management</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card animate">
+                    <div class="project-image">Test Mark Calculator</div>
+                    <div class="project-info">
+                        <h3>Project Discription</h3>
+                        <p>The Test Mark Calculator is a tool I built to help educators quickly figure out if students have passed or failed their tests. I designed it to make the grading process simpler and faster, so teachers can spend less time on calculations and more time focusing on their students.
+                            All you need to do is enter each student’s test scores, and the calculator will automatically check whether they've met the pass mark or not. You can set the pass/fail criteria to fit your grading system, whether it’s based on percentage or specific grade thresholds.
+                            The tool also generates summary reports, which makes it easier for teachers to see how the whole class is doing and spot any areas where students might need extra help. It’s all about making grading more efficient and giving instant feedback to both educators and learners.
+                        You can access it under my account on GitHub under this repo link : https://github.com/23008681/https-github.com-23008681-23008681-mvula.univen.ac.za/blob/main/TestMarks1.java</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Educational tool</span>
+                            <span class="project-tag">Data Processing</span>
+                            <span class="project-tag">Object Orientated</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-method animate">
+                        <div class="contact-icon">✉</div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>maandaephraim@gmail.com</p>
+                            <p>muofhe.maanda@icloud.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-method animate">
+                        <div class="contact-icon"><i class="ri-linkedin-box-line"></i></div>
+                        <div>
+                            <h3>LinkedIn</h3>
+                            <a href="#">Ephraim Maanda</a>
+                        </div>
+                    </div>
+                    <div class="contact-method animate">
+                        <div class="contact-icon"><i class="ri-github-fill"></i></div>
+                        <div>
+                            <h3>GitHub</h3>
+                           
+                            <a href="#">github Profile Link: https://github.com/23008681</a>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form animate">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+  <!-- Replace # nga link ya social Media or Github -->
+                
+                <a href="#" class="social-link"><i class="ri-github-line"></i></a>
+                <a href="#" class="social-link"><i class="ri-linkedin-box-line"></i></a>
+            
+            </div>
+            <p class="footer-text">© 2025 Maanda Ephy. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animate');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+            
+            // Mobile navigation toggle
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                });
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Form submission handler
+            const contactForm = document.querySelector('.contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const name = document.getElementById('name').value;
+                    alert(`Thank you for reaching out, ${name}! Your message has been received. I'll get back to you soon.`);
+                    contactForm.reset();
+                });
+            }
+            
+            // Add active class to navigation based on scroll position
+            const sections = document.querySelectorAll('section');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
